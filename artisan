@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Suppress PHP 8.5+ deprecation warnings for PDO constants
+// These warnings are from Laravel vendor code and will be fixed in future Laravel versions
+if (PHP_VERSION_ID >= 80500) {
+    error_reporting(error_reporting() & ~E_DEPRECATED);
+}
+
+// Register the Composer autoloader...
+require __DIR__.'/vendor/autoload.php';
+
+// Bootstrap Laravel and handle the command...
+$status = (require_once __DIR__.'/bootstrap/app.php')
+    ->handleCommand(new ArgvInput);
+
+exit($status);
